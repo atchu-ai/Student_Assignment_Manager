@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Task & Assignment Manager</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Student Task & Assignment Manager</h1>
+    <p>Manage your assignments easily</p>
+</header>
+<main>
+    <h2>Dashboard</h2>
+    <div class="stats">
+        <div>Total: <b id="total">0</b></div>
+        <div>Completed: <b id="completed">0</b></div>
+        <div>Pending: <b id="pending">0</b></div>
+        <div>Progress: <b id="percent">0%</b></div>
+    </div>
+
+    <div class="bar">
+        <div id="progress">
+             </div></div>
+
+    <h2 id="heading">Add New Task</h2>
+    <form id="taskForm">
+        <input id="title" placeholder="Task Title" required>
+        <input id="subject" placeholder="Subject" required>
+        <textarea id="description" placeholder="Description" required></textarea>
+        <select id="priority" required>
+            <option value="">Select Priority</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+        </select>
+        <input type="date" id="date" required>
+        <button id="submit">Add Task</button>
+        <button type="button" id="cancel" onclick="cancelEdit()" hidden>Cancel</button>
+    </form>
+
+    <h2>My Tasks</h2>
+    <button onclick="showTasks('all')">All</button>
+    <button onclick="showTasks('pending')">Pending</button>
+    <button onclick="showTasks('completed')">Completed</button>
+
+    <div id="taskList"></div>
+    <div id="confirm" hidden>
+        <p>Confirm Delete?</p>
+        <button onclick="confirmDelete()">Yes</button>
+        <button onclick="cancelDelete()">No</button>
+    </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
